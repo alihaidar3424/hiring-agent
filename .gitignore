@@ -1,0 +1,25 @@
+# Environment
+.env
+.venv
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+.env.local
