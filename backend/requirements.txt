@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pypdf2
+groq
+langchain
+langchain-groq
+langgraph
+python-dotenv
+pydantic
