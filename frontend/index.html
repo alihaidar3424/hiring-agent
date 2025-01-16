@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hiring Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1e3c72;
+            font-size: 1.05em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #e0e7ff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        input[type="file"]:hover {
+            border-color: #2a5298;
+            background: #f1f5f9;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(42, 82, 152, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(42, 82, 152, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #2a5298;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #e0e7ff;
+            border-top: 4px solid #2a5298;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .results {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .results-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .results-header h2 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 8px;
+        }
+
+        .results-header p {
+            color: #64748b;
+            font-size: 1.05em;
+        }
+
+        .candidate-card {
+            background: white;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+
+        .candidate-card:hover {
+            box-shadow: 0 8px 25px rgba(30, 60, 114, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .candidate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .candidate-name {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .score-badge {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.3em;
+            box-shadow: 0 4px 15px rgba(42, 82, 152, 0.3);
+        }
+
+        .score-high {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        .score-medium {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        }
+
+        .score-low {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 12px;
+            font-size: 1.15em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 2px;
+        }
+
+        .list-item {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .list-item:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #2a5298;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .reasoning {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.7;
+            color: #334155;
+            border-left: 4px solid #2a5298;
+        }
+
+        .warning-section {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .warning-section .section-title {
+            color: #dc2626;
+        }
+
+        .warning-section .section-title::before {
+            background: #dc2626;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Hiring Agent</h1>
+            <p>Intelligent candidate evaluation powered by advanced AI agents</p>
+        </div>
+
+        <div class="content">
+            <form id="analysisForm">
+                <div class="form-group">
+                    <label for="jobDescription">📋 Job Description</label>
+                    <textarea id="jobDescription" name="jobDescription" rows="8"
+                        placeholder="Paste the complete job description here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="resumes">📄 Upload Candidate Resumes (PDF or TXT)</label>
+                    <input type="file" id="resumes" name="resumes" multiple accept=".pdf,.txt" required>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">Analyze Candidates</button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>🔄 Analyzing candidates with AI agents... This may take a minute.</p>
+            </div>
+
+            <div class="results" id="results"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const form = document.getElementById('analysisForm');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const submitBtn = document.getElementById('submitBtn');
+        let currentData = null;
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('job_description', document.getElementById('jobDescription').value);
+
+            const files = document.getElementById('resumes').files;
+            for (let file of files) {
+                formData.append('resumes', file);
+            }
+
+            loading.classList.add('active');
+            results.classList.remove('active');
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:8000/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Analysis failed');
+                }
+
+                const data = await response.json();
+                currentData = data;
+                displayResults(data);
+
+            } catch (error) {
+                alert('Error: ' + error.message + '\n\nMake sure the backend is running on http://localhost:8000');
+            } finally {
+                loading.classList.remove('active');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function getScoreClass(score) {
+            if (score >= 75) return 'score-high';
+            if (score >= 50) return 'score-medium';
+            return 'score-low';
+        }
+
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const margin = 20;
+            const maxWidth = pageWidth - 2 * margin;
+            let yPos = 20;
+
+            // Title
+            doc.setFontSize(20);
+            doc.setTextColor(30, 60, 114);
+            doc.text('AI Hiring Agent - Candidate Evaluation Report', margin, yPos);
+            yPos += 10;
+
+            // Job title
+            doc.setFontSize(14);
+            doc.setTextColor(100, 116, 139);
+            doc.text(currentData.job_title, margin, yPos);
+            yPos += 8;
+
+            doc.setFontSize(10);
+            doc.text(`Total Candidates Analyzed: ${currentData.total_candidates}`, margin, yPos);
+            yPos += 15;
+
+            // Sort candidates by score
+            const sorted = currentData.results.sort((a, b) => b.score - a.score);
+
+            sorted.forEach((candidate, index) => {
+                // Check if we need a new page
+                if (yPos > 250) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+
+                // Candidate header
+                doc.setFontSize(16);
+                doc.setTextColor(30, 60, 114);
+                doc.text(`#${index + 1} ${candidate.candidate_name}`, margin, yPos);
+
+                // Score badge
+                doc.setFontSize(14);
+                const scoreColor = candidate.score >= 75 ? [5, 150, 105] :
+                    candidate.score >= 50 ? [217, 119, 6] : [220, 38, 38];
+                doc.setTextColor(...scoreColor);
+                doc.text(`Score: ${candidate.score}/100`, pageWidth - 50, yPos);
+                yPos += 10;
+
+                // Reasoning
+                doc.setFontSize(11);
+                doc.setTextColor(51, 65, 85);
+                doc.setFont(undefined, 'bold');
+                doc.text('Evaluation Summary:', margin, yPos);
+                yPos += 6;
+                doc.setFont(undefined, 'normal');
+                const reasoningLines = doc.splitTextToSize(candidate.reasoning, maxWidth);
+                doc.text(reasoningLines, margin, yPos);
+                yPos += reasoningLines.length * 5 + 5;
+
+                // Strengths
+                if (candidate.strengths.length > 0) {
+                    if (yPos > 240) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    doc.setFont(undefined, 'bold');
+                    doc.text('Key Strengths:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    candidate.strengths.forEach(strength => {
+                        const lines = doc.splitTextToSize(`• ${strength}`, maxWidth - 5);
+                        doc.text(lines, margin + 5, yPos);
+                        yPos += lines.length * 5;
+                    });
+                    yPos += 3;
+                }
+
+                // Gaps
+                if (candidate.gaps.length > 0) {
+                    if (yPos > 240) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    doc.setFont(undefined, 'bold');
+                    doc.text('Identified Gaps:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    candidate.gaps.forEach(gap => {
+                        const lines = doc.splitTextToSize(`• ${gap}`, maxWidth - 5);
+                        doc.text(lines, margin + 5, yPos);
+                        yPos += lines.length * 5;
+                    });
+                    yPos += 3;
+                }
+
+                // Inconsistencies
+                if (candidate.inconsistencies && candidate.inconsistencies.length > 0) {
+                    if (yPos > 240) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    doc.setFont(undefined, 'bold');
+                    doc.setTextColor(220, 38, 38);
+                    doc.text('Inconsistencies Detected:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    doc.setTextColor(51, 65, 85);
+                    candidate.inconsistencies.forEach(inc => {
+                        const lines = doc.splitTextToSize(`• ${inc}`, maxWidth - 5);
+                        doc.text(lines, margin + 5, yPos);
+                        yPos += lines.length * 5;
+                    });
+                    yPos += 3;
+                }
+
+                // Interview Questions
+                if (yPos > 200) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(30, 60, 114);
+                doc.text('Recommended Interview Questions:', margin, yPos);
+                yPos += 6;
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(51, 65, 85);
+                candidate.interview_questions.forEach((q, i) => {
+                    if (yPos > 270) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    const lines = doc.splitTextToSize(`Q${i + 1}: ${q}`, maxWidth - 5);
+                    doc.text(lines, margin + 5, yPos);
+                    yPos += lines.length * 5 + 2;
+                });
+
+                yPos += 10;
+            });
+
+            // Save the PDF
+            const timestamp = new Date().toISOString().split('T')[0];
+            doc.save(`candidate-evaluation-${timestamp}.pdf`);
+        }
+
+        function displayResults(data) {
+            const sorted = data.results.sort((a, b) => b.score - a.score);
+
+            let html = `
+                <button class="download-btn" onclick="downloadPDF()">
+                    📥 Download PDF Report
+                </button>
+                <div class="results-header">
+                    <h2>${data.job_title}</h2>
+                    <p>Analyzed ${data.total_candidates} candidate${data.total_candidates > 1 ? 's' : ''} • Sorted by score (highest first)</p>
+                </div>
+            `;
+
+            sorted.forEach((candidate, index) => {
+                const scoreClass = getScoreClass(candidate.score);
+                const rank = index + 1;
+
+                html += `
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <div class="candidate-name">#${rank} ${candidate.candidate_name}</div>
+                            <div class="score-badge ${scoreClass}">${candidate.score}/100</div>
+                        </div>
+                        
+                        <div class="section">
+                            <div class="section-title">💡 Evaluation Summary</div>
+                            <div class="reasoning">${candidate.reasoning}</div>
+                        </div>
+                        
+                        ${candidate.strengths.length > 0 ? `
+                        <div class="section">
+                            <div class="section-title">✅ Key Strengths</div>
+                            ${candidate.strengths.map(s => `<div class="list-item">${s}</div>`).join('')}
+                        </div>
+                        ` : ''}
+                        
+                        ${candidate.gaps.length > 0 ? `
+                        <div class="section">
+                            <div class="section-title">⚠️ Identified Gaps</div>
+                            ${candidate.gaps.map(g => `<div class="list-item">${g}</div>`).join('')}
+                        </div>
+                        ` : ''}
+                        
+                        ${candidate.inconsistencies && candidate.inconsistencies.length > 0 ? `
+                        <div class="warning-section">
+                            <div class="section-title">🚨 Inconsistencies Detected</div>
+                            ${candidate.inconsistencies.map(i => `<div class="list-item">${i}</div>`).join('')}
+                        </div>
+                        ` : ''}
+                        
+                        <div class="section">
+                            <div class="section-title">❓ Recommended Interview Questions</div>
+                            ${candidate.interview_questions.map((q, i) => `<div class="list-item"><strong>Q${i + 1}:</strong> ${q}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            results.innerHTML = html;
+            results.classList.add('active');
+            results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+
+</html>
