@@ -1,0 +1,29 @@
+Senior Full-Stack Developer
+
+We are seeking an experienced Full-Stack Developer to join our growing team. The ideal candidate will have strong expertise in both frontend and backend technologies, with a focus on building scalable web applications.
+
+Requirements:
+- 5+ years of professional software development experience
+- Strong proficiency in JavaScript/TypeScript
+- Experience with React.js and modern frontend frameworks
+- Backend development experience with Node.js or Python
+- Solid understanding of RESTful APIs and microservices architecture
+- Experience with SQL and NoSQL databases (PostgreSQL, MongoDB)
+- Familiarity with cloud platforms (AWS, GCP, or Azure)
+- Strong problem-solving skills and attention to detail
+- Excellent communication and teamwork abilities
+
+Nice to Have:
+- Experience with Docker and Kubernetes
+- Knowledge of CI/CD pipelines
+- Contributions to open-source projects
+- Experience with GraphQL
+- Understanding of system design and architecture patterns
+
+Responsibilities:
+- Design and develop scalable web applications
+- Collaborate with cross-functional teams
+- Write clean, maintainable code
+- Participate in code reviews
+- Mentor junior developers
+- Contribute to technical decision-making

@@ -1,0 +1,47 @@
+DAVID THOMPSON
+Junior Developer
+Email: david.t@email.com
+
+PROFESSIONAL PROFILE
+Entry-level developer with some experience in web development. Familiar with basic programming concepts and eager to learn. Have worked on small projects and personal websites.
+
+CORE COMPETENCIES
+HTML, CSS, jQuery, PHP, MySQL, WordPress, Bootstrap, Basic JavaScript
+
+WORK HISTORY
+
+Web Developer Intern | Small Marketing Agency | 2022 - 2023
+- Created simple WordPress websites for clients
+- Modified existing themes and plugins
+- Basic HTML/CSS updates to landing pages
+- Helped with website maintenance tasks
+- Learned about web hosting and domain management
+
+Freelance Web Designer | Self-Employed | 2021 - 2022
+- Built personal websites using WordPress
+- Created basic contact forms
+- Customized pre-made templates
+- Managed client communications
+
+TECHNICAL SKILLS
+Frontend: HTML5, CSS3, jQuery, Bootstrap, WordPress
+Backend: PHP (basic), MySQL (basic)
+Tools: FileZilla, cPanel, Photoshop, Figma
+Version Control: Git (learning)
+
+EDUCATION
+Associate Degree in Web Design
+Community College | 2019 - 2021
+
+PROJECTS
+- Personal Portfolio Website (HTML/CSS/jQuery)
+- Blog Template (WordPress)
+- Restaurant Website (WordPress with custom theme)
+- Contact Form Plugin (PHP)
+
+ACHIEVEMENTS
+- Completed 10+ freelance projects
+- Self-taught in web technologies
+- Good eye for design
+- Responsive to feedback
+- Punctual and reliable

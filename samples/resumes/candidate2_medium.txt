@@ -1,0 +1,38 @@
+MICHAEL RODRIGUEZ
+Software Developer
+Email: m.rodriguez@email.com | Phone: (555) 987-6543
+
+SUMMARY
+Software developer with 3 years of experience in web development. Familiar with JavaScript, React, and backend technologies. Looking to grow my skills in a collaborative environment.
+
+SKILLS
+Languages: JavaScript, Python, HTML, CSS
+Frontend: React, jQuery, Bootstrap
+Backend: Node.js, Express
+Database: MySQL, MongoDB
+Tools: Git, VS Code, Postman
+
+EXPERIENCE
+
+Software Developer | Digital Agency Co. | 2021 - Present
+- Develop websites using React and JavaScript
+- Work with REST APIs and backend services
+- Fix bugs and add new features to existing applications
+- Collaborate with designers and project managers
+- Use Git for version control
+
+Web Developer Intern | Creative Studios | 2020 - 2021
+- Built landing pages with HTML, CSS, and JavaScript
+- Learned React and modern web development practices
+- Assisted senior developers with various tasks
+- Participated in daily standup meetings
+
+EDUCATION
+Bachelor of Arts in Information Technology
+State University | 2016 - 2020
+
+ADDITIONAL INFORMATION
+- Completed online courses in React and Node.js
+- Built personal portfolio website
+- Familiar with Agile methodologies
+- Quick learner and team player
